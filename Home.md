@@ -20,7 +20,7 @@ L'application utilise Mapserver pour la visualisation des couches géographiques
 MAP
 
     # Paramètres généraux
-    NAME "V3E"
+    NAME "CIGALE"
     PROJECTION
         "init=epsg:2154"
     END
