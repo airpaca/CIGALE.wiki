@@ -1,3 +1,6 @@
+# Librairies
+Les librairies ne sont pas inclues dans le git, regarder les fichiers index pour les retrouver et les placer au bon endroit.
+
 # Création du fichier de configuration
 Il est nécessaire de créer un fichier de configuration "config.js" à la racine du dossier et d'y insérer le code suivant en remplaçant les valeurs entre crochets:
 ```javascript
