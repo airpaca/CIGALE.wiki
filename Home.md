@@ -32,6 +32,9 @@ L'application utilise Mapserver pour la visualisation des couches géographiques
 
 MAP
 
+    # CONFIGURATION GENERALE
+    # ##############################################################################################
+    
     CONFIG "MS_ERRORFILE" "/tmp/ms_error.log"
 
     # Paramètres généraux
@@ -42,6 +45,8 @@ MAP
     IMAGETYPE png
     EXTENT 795500.0 6232500.0 801500.0 6238500.0
     SIZE 600 600
+    
+
     WEB
         METADATA
             
@@ -50,6 +55,8 @@ MAP
             "wms_abstract"  "Contact: Air PACA"
             "wms_encoding"  "utf-8"
             "wms_enable_request"  "*"
+            "wms_include_items" "all"
+            "queryable"    "true"
             "wms_feature_info_mime_type" "text/html"
             "wms_srs"  "EPSG:4326 EPSG:2154 EPSG:3857 EPSG:3395"
             "wms_format" "image/png"
@@ -76,11 +83,19 @@ MAP
         FORMATOPTION "FORM=SIMPLE"
     END 
 
+    # COUCHES DES EPCI AVEC ET SANS POLLUANTS
+    # ##############################################################################################
+    
     # WMS EPCI
     LAYER 
         CONNECTIONTYPE postgis 
         NAME "epci" 
-        CONNECTION "user=[user] dbname=[database] host=[host] password=[pwd]"
+        TEMPLATE "fake.html"                       
+        METADATA
+          "wms_title" "epci"
+          "wms_include_items" "siren_epci"
+        END        
+        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
         PROCESSING "CLOSE_CONNECTION=DEFER"
         DATA "geom from cigale.epci_2154" 
         STATUS ON
@@ -91,7 +106,8 @@ MAP
                 WIDTH 2
                 COLOR "#e4e4e4"
             END
-        END      
+        END
+        DUMP TRUE        
     END      
  
     # WFS EPCI conso
@@ -105,7 +121,7 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[user] dbname=[database] host=[host] password=[pwd]"
+        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
         PROCESSING "CLOSE_CONNECTION=DEFER"
         DATA "geom from (SELECT * FROM cigale.epci_poll WHERE nom_abrege_polluant = 'conso') as a using unique gid"
         CLASS
@@ -125,7 +141,7 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[user] dbname=[database] host=[host] password=[pwd]"
+        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
         PROCESSING "CLOSE_CONNECTION=DEFER"
         DATA "geom from (SELECT * FROM cigale.epci_poll WHERE nom_abrege_polluant = 'so2') as a using unique gid"
         CLASS
@@ -145,7 +161,7 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[user] dbname=[database] host=[host] password=[pwd]"
+        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
         PROCESSING "CLOSE_CONNECTION=DEFER"
         DATA "geom from (SELECT * FROM cigale.epci_poll WHERE nom_abrege_polluant = 'nox') as a using unique gid"
         CLASS
@@ -165,7 +181,7 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[user] dbname=[database] host=[host] password=[pwd]"
+        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
         PROCESSING "CLOSE_CONNECTION=DEFER"
         DATA "geom from (SELECT * FROM cigale.epci_poll WHERE nom_abrege_polluant = 'pm10') as a using unique gid"
         CLASS
@@ -185,7 +201,7 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[user] dbname=[database] host=[host] password=[pwd]"
+        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
         PROCESSING "CLOSE_CONNECTION=DEFER"
         DATA "geom from (SELECT * FROM cigale.epci_poll WHERE nom_abrege_polluant = 'pm2.5') as a using unique gid"
         CLASS
@@ -194,20 +210,20 @@ MAP
         END 
     END 
 
-    # WFS EPCI COV
+    # WFS EPCI COVNM
     LAYER
         CONNECTIONTYPE postgis 
-        NAME "epci_wfs_cov"
+        NAME "epci_wfs_covnm"
         METADATA
-            "wfs_title"         "epci_wfs_cov"
+            "wfs_title"         "epci_wfs_covnm"
             "gml_include_items" "all"
             "gml_featureid"     "ID"
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[user] dbname=[database] host=[host] password=[pwd]"
+        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
         PROCESSING "CLOSE_CONNECTION=DEFER"
-        DATA "geom from (SELECT * FROM cigale.epci_poll WHERE nom_abrege_polluant = 'cov') as a using unique gid"
+        DATA "geom from (SELECT * FROM cigale.epci_poll WHERE nom_abrege_polluant = 'covnm') as a using unique gid"
         CLASS
             OUTLINECOLOR 10 10 10
             COLOR 200 255 0
@@ -225,7 +241,7 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[user] dbname=[database] host=[host] password=[pwd]"
+        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
         PROCESSING "CLOSE_CONNECTION=DEFER"
         DATA "geom from (SELECT * FROM cigale.epci_poll WHERE nom_abrege_polluant = 'nh3') as a using unique gid"
         CLASS
@@ -234,7 +250,7 @@ MAP
         END 
     END 
 
-    # WFS EPCI co2
+    # WFS EPCI co2 (directes donc sans l'élec)
     LAYER
         CONNECTIONTYPE postgis 
         NAME "epci_wfs_co2"
@@ -245,7 +261,7 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[user] dbname=[database] host=[host] password=[pwd]"
+        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
         PROCESSING "CLOSE_CONNECTION=DEFER"
         DATA "geom from (SELECT * FROM cigale.epci_poll WHERE nom_abrege_polluant = 'co2') as a using unique gid"
         CLASS
@@ -254,7 +270,7 @@ MAP
         END 
     END     
     
-    # WFS EPCI ch4.co2e
+    # WFS EPCI ch4.co2e (directes donc sans l'élec)
     LAYER
         CONNECTIONTYPE postgis 
         NAME "epci_wfs_ch4.co2e"
@@ -265,7 +281,7 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[user] dbname=[database] host=[host] password=[pwd]"
+        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
         PROCESSING "CLOSE_CONNECTION=DEFER"
         DATA "geom from (SELECT * FROM cigale.epci_poll WHERE nom_abrege_polluant = 'ch4.co2e') as a using unique gid"
         CLASS
@@ -274,7 +290,7 @@ MAP
         END 
     END    
     
-    # WFS EPCI n2o.co2e
+    # WFS EPCI n2o.co2e (directes donc sans l'élec)
     LAYER
         CONNECTIONTYPE postgis 
         NAME "epci_wfs_n2o.co2e"
@@ -285,7 +301,7 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[user] dbname=[database] host=[host] password=[pwd]"
+        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
         PROCESSING "CLOSE_CONNECTION=DEFER"
         DATA "geom from (SELECT * FROM cigale.epci_poll WHERE nom_abrege_polluant = 'n2o.co2e') as a using unique gid"
         CLASS
@@ -293,75 +309,271 @@ MAP
             COLOR 200 255 0
         END 
     END    
-  
-    # WFS EPCI PostGIS - Tous polluants
+
+    # WFS EPCI prg100.3ges (directes donc sans l'élec)
     LAYER
         CONNECTIONTYPE postgis 
-        NAME "epci_wfs_poll"
+        NAME "epci_wfs_prg100.3ges"
         METADATA
-            "wfs_title"         "epci_wfs_poll"
-            "gml_include_items" "all" ## Optional (serves all attributes for layer)
-            "gml_featureid"     "ID" ## REQUIRED
-            # "wfs_enable_request" "*"
-            # "wfs_getfeature_formatlist" "geojson"
+            "wfs_title"         "epci_wfs_prg100.3ges"
+            "gml_include_items" "all"
+            "gml_featureid"     "ID"
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[user] dbname=[database] host=[host] password=[pwd]"
+        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
         PROCESSING "CLOSE_CONNECTION=DEFER"
-        DATA "geom from cigale.epci_poll"
+        DATA "geom from (SELECT * FROM cigale.epci_poll WHERE nom_abrege_polluant = 'prg100.3ges') as a using unique gid"
         CLASS
             OUTLINECOLOR 10 10 10
             COLOR 200 255 0
         END 
-    END   
-   
-    # WFS communes Nox PostGIS
+    END
+    
+    # COUCHES DES COMMUNES AVEC POLLUANTS
+    # ##############################################################################################    
+    
+    # WFS COMMUNES NOx
     LAYER
         CONNECTIONTYPE postgis 
-        NAME "comm_nox"
-        # TEMPLATE fooOnlyForWFSGetFeature
+        NAME "comm_wfs_nox"
         METADATA
-            "wfs_title"         "comm_nox"
-            "gml_include_items" "all" ## Optional (serves all attributes for layer)
-            "gml_featureid"     "ID" ## REQUIRED
-            # "gml_siren_epci_2017_type" "integer"
-            # "gml_types" "auto"
+            "wfs_title"         "comm_wfs_nox"
+            "gml_include_items" "all"
+            "gml_featureid"     "ID"
             "wfs_enable_request" "*"
             "wfs_getfeature_formatlist" "geojson"
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[user] dbname=[database] host=[host] password=[pwd]"
+        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
         PROCESSING "CLOSE_CONNECTION=DEFER"
-        DATA "geom from public.tmp_comm_nox"  
+        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'nox') as a using unique gid"  
         CLASS
             OUTLINECOLOR 10 10 10
             COLOR 200 255 0
         END 
     END     
     
-    # WFS EPCI PostGIS
+    # WFS COMMUNES conso
     LAYER
         CONNECTIONTYPE postgis 
-        NAME "epci_wfs"
+        NAME "comm_wfs_conso"
         METADATA
-            "wfs_title"         "epci_wfs"
-            "gml_include_items" "all" ## Optional (serves all attributes for layer)
-            "gml_featureid"     "ID" ## REQUIRED
-            # "wfs_enable_request" "*"
-            # "wfs_getfeature_formatlist" "geojson"
+            "wfs_title"         "comm_wfs_conso"
+            "gml_include_items" "all"
+            "gml_featureid"     "ID"
+            "wfs_enable_request" "*"
+            "wfs_getfeature_formatlist" "geojson"
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[user] dbname=[database] host=[host] password=[pwd]"
+        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
         PROCESSING "CLOSE_CONNECTION=DEFER"
-        DATA "geom from public.emi_epci_nox"
+        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'conso') as a using unique gid"  
         CLASS
             OUTLINECOLOR 10 10 10
             COLOR 200 255 0
         END 
-    END   
-  
+    END     
+    
+    # WFS COMMUNES so2
+    LAYER
+        CONNECTIONTYPE postgis 
+        NAME "comm_wfs_so2"
+        METADATA
+            "wfs_title"         "comm_wfs_so2"
+            "gml_include_items" "all"
+            "gml_featureid"     "ID"
+            "wfs_enable_request" "*"
+            "wfs_getfeature_formatlist" "geojson"
+        END        
+        TYPE POLYGON
+        STATUS ON
+        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        PROCESSING "CLOSE_CONNECTION=DEFER"
+        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'so2') as a using unique gid"  
+        CLASS
+            OUTLINECOLOR 10 10 10
+            COLOR 200 255 0
+        END 
+    END     
+    
+    # WFS COMMUNES pm10
+    LAYER
+        CONNECTIONTYPE postgis 
+        NAME "comm_wfs_pm10"
+        METADATA
+            "wfs_title"         "comm_wfs_pm10"
+            "gml_include_items" "all"
+            "gml_featureid"     "ID"
+            "wfs_enable_request" "*"
+            "wfs_getfeature_formatlist" "geojson"
+        END        
+        TYPE POLYGON
+        STATUS ON
+        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        PROCESSING "CLOSE_CONNECTION=DEFER"
+        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'pm10') as a using unique gid"  
+        CLASS
+            OUTLINECOLOR 10 10 10
+            COLOR 200 255 0
+        END 
+    END      
+    
+    # WFS COMMUNES pm2.5
+    LAYER
+        CONNECTIONTYPE postgis 
+        NAME "comm_wfs_pm2.5"
+        METADATA
+            "wfs_title"         "comm_wfs_pm2.5"
+            "gml_include_items" "all"
+            "gml_featureid"     "ID"
+            "wfs_enable_request" "*"
+            "wfs_getfeature_formatlist" "geojson"
+        END        
+        TYPE POLYGON
+        STATUS ON
+        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        PROCESSING "CLOSE_CONNECTION=DEFER"
+        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'pm2.5') as a using unique gid"  
+        CLASS
+            OUTLINECOLOR 10 10 10
+            COLOR 200 255 0
+        END 
+    END        
+    
+    # WFS COMMUNES covnm
+    LAYER
+        CONNECTIONTYPE postgis 
+        NAME "comm_wfs_covnm"
+        METADATA
+            "wfs_title"         "comm_wfs_covnm"
+            "gml_include_items" "all"
+            "gml_featureid"     "ID"
+            "wfs_enable_request" "*"
+            "wfs_getfeature_formatlist" "geojson"
+        END        
+        TYPE POLYGON
+        STATUS ON
+        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        PROCESSING "CLOSE_CONNECTION=DEFER"
+        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'covnm') as a using unique gid"  
+        CLASS
+            OUTLINECOLOR 10 10 10
+            COLOR 200 255 0
+        END 
+    END    
+    
+    # WFS COMMUNES nh3
+    LAYER
+        CONNECTIONTYPE postgis 
+        NAME "comm_wfs_nh3"
+        METADATA
+            "wfs_title"         "comm_wfs_nh3"
+            "gml_include_items" "all"
+            "gml_featureid"     "ID"
+            "wfs_enable_request" "*"
+            "wfs_getfeature_formatlist" "geojson"
+        END        
+        TYPE POLYGON
+        STATUS ON
+        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        PROCESSING "CLOSE_CONNECTION=DEFER"
+        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'nh3') as a using unique gid"  
+        CLASS
+            OUTLINECOLOR 10 10 10
+            COLOR 200 255 0
+        END 
+    END     
+    
+    # WFS COMMUNES co2
+    LAYER
+        CONNECTIONTYPE postgis 
+        NAME "comm_wfs_co2"
+        METADATA
+            "wfs_title"         "comm_wfs_co2"
+            "gml_include_items" "all"
+            "gml_featureid"     "ID"
+            "wfs_enable_request" "*"
+            "wfs_getfeature_formatlist" "geojson"
+        END        
+        TYPE POLYGON
+        STATUS ON
+        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        PROCESSING "CLOSE_CONNECTION=DEFER"
+        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'co2') as a using unique gid"  
+        CLASS
+            OUTLINECOLOR 10 10 10
+            COLOR 200 255 0
+        END 
+    END      
+    
+    # WFS COMMUNES ch4.co2e
+    LAYER
+        CONNECTIONTYPE postgis 
+        NAME "comm_wfs_ch4.co2e"
+        METADATA
+            "wfs_title"         "comm_wfs_ch4.co2e"
+            "gml_include_items" "all"
+            "gml_featureid"     "ID"
+            "wfs_enable_request" "*"
+            "wfs_getfeature_formatlist" "geojson"
+        END        
+        TYPE POLYGON
+        STATUS ON
+        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        PROCESSING "CLOSE_CONNECTION=DEFER"
+        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'ch4.co2e') as a using unique gid"  
+        CLASS
+            OUTLINECOLOR 10 10 10
+            COLOR 200 255 0
+        END 
+    END    
+    
+    # WFS COMMUNES n2o.co2e
+    LAYER
+        CONNECTIONTYPE postgis 
+        NAME "comm_wfs_n2o.co2e"
+        METADATA
+            "wfs_title"         "comm_wfs_n2o.co2e"
+            "gml_include_items" "all"
+            "gml_featureid"     "ID"
+            "wfs_enable_request" "*"
+            "wfs_getfeature_formatlist" "geojson"
+        END        
+        TYPE POLYGON
+        STATUS ON
+        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        PROCESSING "CLOSE_CONNECTION=DEFER"
+        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'n2o.co2e') as a using unique gid"  
+        CLASS
+            OUTLINECOLOR 10 10 10
+            COLOR 200 255 0
+        END 
+    END    
+    
+    # WFS COMMUNES prg100.3ges
+    LAYER
+        CONNECTIONTYPE postgis 
+        NAME "comm_wfs_prg100.3ges"
+        METADATA
+            "wfs_title"         "comm_wfs_prg100.3ges"
+            "gml_include_items" "all"
+            "gml_featureid"     "ID"
+            "wfs_enable_request" "*"
+            "wfs_getfeature_formatlist" "geojson"
+        END        
+        TYPE POLYGON
+        STATUS ON
+        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        PROCESSING "CLOSE_CONNECTION=DEFER"
+        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'prg100.3ges') as a using unique gid"  
+        CLASS
+            OUTLINECOLOR 10 10 10
+            COLOR 200 255 0
+        END 
+    END     
+ 
 END
 ```
