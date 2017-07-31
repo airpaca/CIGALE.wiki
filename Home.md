@@ -577,3 +577,16 @@ MAP
  
 END
 ```
+
+# Base de données
+Utilisation du schéma cigale plus les tables listées ci-dessous:
+- total.bilan_comm_v4_secten1
+- commun.tpk_depts
+- commun.tpk_commune_2015_2016
+- commun.tpk_communes
+- commun.tpk_polluants
+- commun.tpk_unite
+- transversal.tpk_secten1
+- total.tpk_secten1_color
+- transversal.tpk_energie
+- total.tpk_cat_energie_color
