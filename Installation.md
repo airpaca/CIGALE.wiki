@@ -29,7 +29,7 @@ scp /tmp/cigale.dump [user]@[host]:/tmp/
 
 # Restauration
 pg_restore -U [user] -d [bdd] /tmp/cigale.dump
-`
+```
 
 # Téléchargement du code
 
@@ -611,4 +611,30 @@ MAP
     END     
  
 END
+```
+
+# Configuration du serveur web
+
+Configurer le site pour le rendre accessible.
+
+Exemple avec le fichier conf de nginx:
+```sh
+        [...]
+        # -- CIGALE
+        location /cigale {
+            alias  /home/airpaca/web/CIGALE;
+            index  index.php;
+
+            auth_basic "Login";
+            auth_basic_user_file /opt/nginx/.htpasswd;  
+            
+            location ~ \.php$ {             
+                fastcgi_pass   127.0.0.1:9000;
+                fastcgi_index  index.php;
+                fastcgi_param  SCRIPT_FILENAME $request_filename;  
+                include        fastcgi_params;             
+            }            
+          
+        }
+        [...]  
 ```
