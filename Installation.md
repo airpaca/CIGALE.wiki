@@ -8,7 +8,7 @@
 
 - Un accès distant à la base de données ou une base en local sur le serveur.
 
-- Dump chargé sur la base de données avec les tables suivantes:
+- Dump chargé sur la base de données (utiliser le script suivant pour l'export sur serveur distant):
 ```sh
 pg_dump -U [user] \
 -t total.bilan_comm_v4_secten1 \
@@ -22,7 +22,12 @@ pg_dump -U [user] \
 -t total.tpk_secten1_color \
 -t transversal.tpk_energie \
 -t total.tpk_cat_energie_color \
--Fc inv2014 > /tmp/cigale.dump
+-Fc [bdd] > /tmp/cigale.dump
+
+# Export serveur
+scp /tmp/cigale.dump [user]@[host]:/tmp/
+
+# Restauration
+pg_restore -U [user] -d [bdd] /tmp/cigale.dump
 `
 
-scp /tmp/cigale.dump [user]@[host]:/tmp/
