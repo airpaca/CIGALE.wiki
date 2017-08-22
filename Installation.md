@@ -8,7 +8,21 @@
 
 - Un accès distant à la base de données ou une base en local sur le serveur.
 
-- Dump chargé sur la base de données
+- Dump chargé sur la base de données avec les tables suivantes:
+```sh
+pg_dump -U [user] \
+-t total.bilan_comm_v4_secten1 \
+-t commun.tpk_commune_2015_2016 \
+-t commun.tpk_depts \
+-t commun.tpk_communes \
+-t commun.tpk_polluants \
+-t commun.unite_id_unite_seq \
+-t commun.tpk_unite \
+-t transversal.tpk_secten1 \
+-t total.tpk_secten1_color \
+-t transversal.tpk_energie \
+-t total.tpk_cat_energie_color \
+-Fc inv2014 > /tmp/cigale.dump
+`
 
-
-
+scp /tmp/cigale.dump [user]@[host]:/tmp/
