@@ -22,6 +22,10 @@ pg_dump -U [user] \
 -t total.tpk_secten1_color \
 -t transversal.tpk_energie \
 -t total.tpk_cat_energie_color \
+-t cigale.comm_poll \
+-t cigale.epci \
+-t cigale.epci_2154 \
+-t cigale.epci_poll \
 -Fc [bdd] > /tmp/cigale.dump
 
 # Export serveur
