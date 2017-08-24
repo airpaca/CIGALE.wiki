@@ -76,6 +76,7 @@ MAP
     # ##############################################################################################
     
     CONFIG "MS_ERRORFILE" "/tmp/ms_error.log"
+    DEBUG 3
 
     # Paramètres généraux
     NAME "CIGALE"
@@ -95,7 +96,7 @@ MAP
             "wms_abstract"  "Contact: Air PACA"
             "wms_encoding"  "utf-8"
             "wms_enable_request"  "*"
-            "wms_include_items" "all"
+            "wms_include_items"      "all"
             "queryable"    "true"
             "wms_feature_info_mime_type" "text/html"
             "wms_srs"  "EPSG:4326 EPSG:2154 EPSG:3857 EPSG:3395"
@@ -135,7 +136,7 @@ MAP
           "wms_title" "epci"
           "wms_include_items" "siren_epci"
         END        
-        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        CONNECTION "user=*** dbname=*** host=*** password=***"
         PROCESSING "CLOSE_CONNECTION=DEFER"
         DATA "geom from cigale.epci_2154" 
         STATUS ON
@@ -161,7 +162,7 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        CONNECTION "user=*** dbname=*** host=*** password=***"
         PROCESSING "CLOSE_CONNECTION=DEFER"
         DATA "geom from (SELECT * FROM cigale.epci_poll WHERE nom_abrege_polluant = 'conso') as a using unique gid"
         CLASS
@@ -181,7 +182,7 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        CONNECTION "user=*** dbname=*** host=*** password=***"
         PROCESSING "CLOSE_CONNECTION=DEFER"
         DATA "geom from (SELECT * FROM cigale.epci_poll WHERE nom_abrege_polluant = 'so2') as a using unique gid"
         CLASS
@@ -201,7 +202,7 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        CONNECTION "user=*** dbname=*** host=*** password=***"
         PROCESSING "CLOSE_CONNECTION=DEFER"
         DATA "geom from (SELECT * FROM cigale.epci_poll WHERE nom_abrege_polluant = 'nox') as a using unique gid"
         CLASS
@@ -221,7 +222,7 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        CONNECTION "user=*** dbname=*** host=*** password=***"
         PROCESSING "CLOSE_CONNECTION=DEFER"
         DATA "geom from (SELECT * FROM cigale.epci_poll WHERE nom_abrege_polluant = 'pm10') as a using unique gid"
         CLASS
@@ -241,7 +242,7 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        CONNECTION "user=*** dbname=*** host=*** password=***"
         PROCESSING "CLOSE_CONNECTION=DEFER"
         DATA "geom from (SELECT * FROM cigale.epci_poll WHERE nom_abrege_polluant = 'pm2.5') as a using unique gid"
         CLASS
@@ -261,7 +262,7 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        CONNECTION "user=*** dbname=*** host=*** password=***"
         PROCESSING "CLOSE_CONNECTION=DEFER"
         DATA "geom from (SELECT * FROM cigale.epci_poll WHERE nom_abrege_polluant = 'covnm') as a using unique gid"
         CLASS
@@ -281,7 +282,7 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        CONNECTION "user=*** dbname=*** host=*** password=***"
         PROCESSING "CLOSE_CONNECTION=DEFER"
         DATA "geom from (SELECT * FROM cigale.epci_poll WHERE nom_abrege_polluant = 'nh3') as a using unique gid"
         CLASS
@@ -301,7 +302,7 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        CONNECTION "user=*** dbname=*** host=*** password=***"
         PROCESSING "CLOSE_CONNECTION=DEFER"
         DATA "geom from (SELECT * FROM cigale.epci_poll WHERE nom_abrege_polluant = 'co2') as a using unique gid"
         CLASS
@@ -321,7 +322,7 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        CONNECTION "user=*** dbname=*** host=*** password=***"
         PROCESSING "CLOSE_CONNECTION=DEFER"
         DATA "geom from (SELECT * FROM cigale.epci_poll WHERE nom_abrege_polluant = 'ch4.co2e') as a using unique gid"
         CLASS
@@ -341,7 +342,7 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        CONNECTION "user=*** dbname=*** host=*** password=***"
         PROCESSING "CLOSE_CONNECTION=DEFER"
         DATA "geom from (SELECT * FROM cigale.epci_poll WHERE nom_abrege_polluant = 'n2o.co2e') as a using unique gid"
         CLASS
@@ -361,7 +362,7 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        CONNECTION "user=*** dbname=*** host=*** password=***"
         PROCESSING "CLOSE_CONNECTION=DEFER"
         DATA "geom from (SELECT * FROM cigale.epci_poll WHERE nom_abrege_polluant = 'prg100.3ges') as a using unique gid"
         CLASS
@@ -386,14 +387,15 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        CONNECTION "user=*** dbname=*** host=*** password=***"
         PROCESSING "CLOSE_CONNECTION=DEFER"
-        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'nox') as a using unique gid"  
+        VALIDATION 'siren_epci' "[A-Z0-9._%+-|'\(\)]" END
+        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'nox' and siren_epci::text like '%siren_epci%') as a using unique gid"      
         CLASS
             OUTLINECOLOR 10 10 10
             COLOR 200 255 0
         END 
-    END     
+    END       
     
     # WFS COMMUNES conso
     LAYER
@@ -408,9 +410,10 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        CONNECTION "user=*** dbname=*** host=*** password=***"
         PROCESSING "CLOSE_CONNECTION=DEFER"
-        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'conso') as a using unique gid"  
+        VALIDATION 'siren_epci' "[A-Z0-9._%+-|'\(\)]" END
+        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'conso' and siren_epci::text like '%siren_epci%') as a using unique gid"  
         CLASS
             OUTLINECOLOR 10 10 10
             COLOR 200 255 0
@@ -430,9 +433,10 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        CONNECTION "user=*** dbname=*** host=*** password=***"
         PROCESSING "CLOSE_CONNECTION=DEFER"
-        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'so2') as a using unique gid"  
+        VALIDATION 'siren_epci' "[A-Z0-9._%+-|'\(\)]" END
+        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'so2' and siren_epci::text like '%siren_epci%') as a using unique gid"  
         CLASS
             OUTLINECOLOR 10 10 10
             COLOR 200 255 0
@@ -452,9 +456,10 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        CONNECTION "user=*** dbname=*** host=*** password=***"
         PROCESSING "CLOSE_CONNECTION=DEFER"
-        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'pm10') as a using unique gid"  
+        VALIDATION 'siren_epci' "[A-Z0-9._%+-|'\(\)]" END
+        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'pm10' and siren_epci::text like '%siren_epci%') as a using unique gid"  
         CLASS
             OUTLINECOLOR 10 10 10
             COLOR 200 255 0
@@ -474,9 +479,10 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        CONNECTION "user=*** dbname=*** host=*** password=***"
         PROCESSING "CLOSE_CONNECTION=DEFER"
-        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'pm2.5') as a using unique gid"  
+        VALIDATION 'siren_epci' "[A-Z0-9._%+-|'\(\)]" END
+        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'pm2.5' and siren_epci::text like '%siren_epci%') as a using unique gid"  
         CLASS
             OUTLINECOLOR 10 10 10
             COLOR 200 255 0
@@ -496,9 +502,10 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        CONNECTION "user=*** dbname=*** host=*** password=***"
         PROCESSING "CLOSE_CONNECTION=DEFER"
-        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'covnm') as a using unique gid"  
+        VALIDATION 'siren_epci' "[A-Z0-9._%+-|'\(\)]" END
+        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'covnm' and siren_epci::text like '%siren_epci%') as a using unique gid"  
         CLASS
             OUTLINECOLOR 10 10 10
             COLOR 200 255 0
@@ -518,9 +525,10 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        CONNECTION "user=*** dbname=*** host=*** password=***"
         PROCESSING "CLOSE_CONNECTION=DEFER"
-        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'nh3') as a using unique gid"  
+        VALIDATION 'siren_epci' "[A-Z0-9._%+-|'\(\)]" END
+        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'nh3' and siren_epci::text like '%siren_epci%') as a using unique gid"  
         CLASS
             OUTLINECOLOR 10 10 10
             COLOR 200 255 0
@@ -540,9 +548,10 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        CONNECTION "user=*** dbname=*** host=*** password=***"
         PROCESSING "CLOSE_CONNECTION=DEFER"
-        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'co2') as a using unique gid"  
+        VALIDATION 'siren_epci' "[A-Z0-9._%+-|'\(\)]" END
+        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'co2' and siren_epci::text like '%siren_epci%') as a using unique gid"  
         CLASS
             OUTLINECOLOR 10 10 10
             COLOR 200 255 0
@@ -562,9 +571,10 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        CONNECTION "user=*** dbname=*** host=*** password=***"
         PROCESSING "CLOSE_CONNECTION=DEFER"
-        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'ch4.co2e') as a using unique gid"  
+        VALIDATION 'siren_epci' "[A-Z0-9._%+-|'\(\)]" END
+        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'ch4.co2e' and siren_epci::text like '%siren_epci%') as a using unique gid"  
         CLASS
             OUTLINECOLOR 10 10 10
             COLOR 200 255 0
@@ -584,9 +594,10 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        CONNECTION "user=*** dbname=*** host=*** password=***"
         PROCESSING "CLOSE_CONNECTION=DEFER"
-        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'n2o.co2e') as a using unique gid"  
+        VALIDATION 'siren_epci' "[A-Z0-9._%+-|'\(\)]" END
+        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'n2o.co2e' and siren_epci::text like '%siren_epci%') as a using unique gid"  
         CLASS
             OUTLINECOLOR 10 10 10
             COLOR 200 255 0
@@ -606,9 +617,10 @@ MAP
         END        
         TYPE POLYGON
         STATUS ON
-        CONNECTION "user=[...] dbname=[...] host=[...] password=[...]"
+        CONNECTION "user=*** dbname=*** host=*** password=***"
         PROCESSING "CLOSE_CONNECTION=DEFER"
-        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'prg100.3ges') as a using unique gid"  
+        VALIDATION 'siren_epci' "[A-Z0-9._%+-|'\(\)]" END
+        DATA "geom from (SELECT * FROM cigale.comm_poll WHERE nom_abrege_polluant = 'prg100.3ges' and siren_epci::text like '%siren_epci%') as a using unique gid"  
         CLASS
             OUTLINECOLOR 10 10 10
             COLOR 200 255 0
