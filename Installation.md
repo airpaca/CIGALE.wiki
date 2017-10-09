@@ -33,7 +33,7 @@ pg_dump -U [user] \
 scp /tmp/cigale.dump [user]@[host]:/tmp/
 
 # Restauration
-pg_restore -U [user] -d [bdd] /tmp/cigale.dump
+pg_restore --clean -U [user] -d [bdd] /tmp/cigale.dump
 ```
 
 # Téléchargement du code
