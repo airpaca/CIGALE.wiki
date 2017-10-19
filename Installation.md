@@ -7,48 +7,8 @@
 
 # Prérequis base de données 
 
-- Un accès distant à la base de données ou une base en local sur le serveur.
-
-- Dump chargé sur la base de données (utiliser le script suivant pour l'export sur serveur distant):
-```sh
-pg_dump -U [user] \
--t total.bilan_comm_v4_secten1 \
--t commun.tpk_commune_2015_2016 \
--t commun.tpk_depts \
--t commun.tpk_communes \
--t commun.tpk_polluants \
--t commun.unite_id_unite_seq \
--t commun.tpk_unite \
--t transversal.tpk_secten1 \
--t total.tpk_secten1_color \
--t transversal.tpk_energie \
--t total.tpk_cat_energie_color \
--t cigale.comm_poll \
--t cigale.epci \
--t cigale.epci_2154 \
--t cigale.epci_poll \
--t cigale.liste_entites_admin \
--Fc [bdd] > /tmp/cigale.dump
-
-# Export serveur
-scp /tmp/cigale.dump [user]@[host]:/tmp/
-
-# Restauration
-pg_restore --clean -U [user] -d [bdd] /tmp/cigale.dump
-
-# Maintenance pour prod
-# Après restauration lancer les requêtes suivantes sur la bdd prod
-vacuum ANALYZE total.bilan_comm_v4_secten1;
-vacuum FREEZE total.bilan_comm_v4_secten1;
-ALTER TABLE total.bilan_comm_v4_secten1 CLUSTER ON "idx.bilan_comm_v4_secten1.id_polluant.an.ss.id_secten1.code_cat_energie";
-
-vacuum analyze cigale.epci_poll;
-vacuum freeze cigale.epci_poll;
-
-vacuum analyse cigale.comm_poll;
-vacuum freeze cigale.comm_poll;
-ALTER TABLE cigale.epci_poll CLUSTER ON "idx.cigale.epci_poll.id_polluant";
-```
+Utiliser le script [sql/prod2dev.sh](https://github.com/airpaca/CIGALE/blob/master/sql/prod2dev.sh) pour exporter les données depuis la base inventaire vers le serveur de bases de données hébergeant l'application.
+Bien penser à configurer les variables.
 
 # Téléchargement du code
 
