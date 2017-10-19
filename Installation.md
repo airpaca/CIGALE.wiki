@@ -14,7 +14,7 @@ Bien penser à configurer les variables.
 
 Cloner ou télécharger le répertoire CIGALE sur le serveur.
 
-# Création du fichier de configuration
+# Création des fichiers de configuration
 
 Il est nécessaire de créer un fichier de configuration "config.js" à la racine du dossier et d'y insérer le code suivant en remplaçant les valeurs entre crochets:
 ```javascript
@@ -29,6 +29,16 @@ cfg_pg_host = "[...]"; // PostgreSQL host
 cfg_pg_bdd = "[...]"; // PostgreSQL database
 cfg_pg_lgn = "[...]"; // PostgreSQL login
 cfg_pg_pwd = "[...]"; // PostgreSQL password 
+```
+
+Toujours à la racine du dossier, créer un fichier "config.php" et y insérer le code suivant en remplaçant les valeurs entre crochets:
+```javascript
+<?php
+$pg_host = "[...]";
+$pg_bdd = "[...]";
+$pg_lgn = "[...]"; 
+$pg_pwd = "[...]";
+?>
 ```
 
 # Configuration des paramètres de connexion pour le mapfile de MapServer
