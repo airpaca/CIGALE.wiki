@@ -27,6 +27,7 @@ pg_dump -U [user] \
 -t cigale.epci \
 -t cigale.epci_2154 \
 -t cigale.epci_poll \
+-t cigale.liste_entites_admin \
 -Fc [bdd] > /tmp/cigale.dump
 
 # Export serveur
