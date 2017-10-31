@@ -10,6 +10,8 @@
 Utiliser le script [sql/prod2dev.sh](https://github.com/airpaca/CIGALE/blob/master/sql/prod2dev.sh) pour exporter les données depuis la base inventaire vers le serveur de bases de données hébergeant l'application.
 Bien penser à configurer les variables.
 
+ATTENTION: Ensuite, lancer le script split_tables.sql. Ce script devrait-être prochainement intégré dans le précédent.
+
 # Téléchargement du code
 
 Cloner ou télécharger le répertoire CIGALE sur le serveur.
