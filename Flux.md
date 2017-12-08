@@ -96,7 +96,6 @@ Exemple d'extraction des consommations d'énergie du secteur résidentiel pour u
 
 http://5.39.86.180/cigale/scripts/tableau.php?query_ans=2012,2015&query_entite=4049&query_sect='3'&query_ener=&query_var=38&query_detail_comm=false
 
-Exemple d'extraction des productions d'énergie par grande filière pour une commune et une année:
+Exemple d'extraction des productions d'énergie par grande filière pour une commune et deux années:
 
 http://5.39.86.180/cigale/scripts/tableau.php?query_ans=2012,2015&query_entite=4049&query_sect=1,2,3,4&query_ener=&query_var=999&query_detail_comm=false
-
