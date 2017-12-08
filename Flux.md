@@ -18,6 +18,10 @@ http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVIC
 
 ## API d'extraction des données communales au format JSON
 
+Utiliser l'URL suivante avec les paramètres nécessaires:
+
+http://5.39.86.180/cigale/scripts/tableau.php?query_ans=[Années]&query_entite=[Code_Insee_Commune]&query_sect=[SECTEN/Grandes_Filières]&query_ener=[Catégories_energétiques/Détail_Filières]&query_var=[id variable]&query_detail_comm=false
+
 **[années]:** Une ou plusieurs années séparées par une virgule. Les années disponibles sont 2007, 2010, 2012, 2013, 2014, 2015.
 
 **[cinsee commune]:** Code INSEE de la commune (ex: 04049).
@@ -70,7 +74,7 @@ Pour les consommations et émissions de polluants et GES
 * 7 - Autres non renouvelables
 * 8 - Électricité (émissions indirectes)
 
-Pour les productions d'énergie:
+Pour les productions d'énergie: Détail des filières de production d'énergie
 
 * 1 - Biogaz
 * 2 - Biomasse
@@ -87,7 +91,7 @@ Pour les productions d'énergie:
 * 13 - Solaire thermique
 * 14 - Thermique fossile autre
 
-http://5.39.86.180/cigale/scripts/tableau.php?query_ans=[années]&query_entite=[cinsee commune]&query_sect=[Secteurs d'activités]&query_ener=[Catégories d'énergie]&query_var=[id variable]&query_detail_comm=false
+
 
 Exemple d'extraction:
 http://5.39.86.180/cigale/scripts/tableau.php?query_ans=2012, 2015&query_entite=4049&query_sect=&query_ener=&query_var=38&query_detail_comm=false
