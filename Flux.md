@@ -20,13 +20,13 @@ http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVIC
 
 Utiliser l'URL suivante avec les paramètres nécessaires:
 
-http://5.39.86.180/cigale/scripts/tableau.php?query_ans=[Années]&query_entite=[Code_Insee_Commune]&query_sect=[SECTEN/Grandes_Filières]&query_ener=[Catégories_energétiques/Détail_Filières]&query_var=[id variable]&query_detail_comm=false
+http://5.39.86.180/cigale/scripts/tableau.php?query_ans=[Années]&query_entite=[Code_Insee_Commune]&query_sect=[SECTEN/Grandes_Filières]&query_ener=[Catégories_energétiques/Détail_Filières]&query_var=[id_Variable]&query_detail_comm=false
 
-**[années]:** Une ou plusieurs années séparées par une virgule. Les années disponibles sont 2007, 2010, 2012, 2013, 2014, 2015.
+**[Années]:** Une ou plusieurs années séparées par une virgule. Les années disponibles sont 2007, 2010, 2012, 2013, 2014, 2015.
 
-**[cinsee commune]:** Code INSEE de la commune (ex: 04049).
+**[Code_Insee_Commune]:** Code INSEE de la commune (ex: 04049).
 
-**[id variable]:** Identifiant d'une ou plusieurs variables à extraire, séparées par une virgule. 
+**[id_Variable]:** Identifiant d'une ou plusieurs variables à extraire, séparées par une virgule. 
 * conso: 131, 
 * prod: 999, 
 * so2: 48, 
@@ -41,7 +41,7 @@ http://5.39.86.180/cigale/scripts/tableau.php?query_ans=[Années]&query_entite=[
 * n2o.co2e: 124, 
 * prg100.3ges: 128
 
-**[Secteurs d'activités]:**  Identifiant du ou des secteurs d'activités séparés par une virgule. Tous secteurs confondus si aucune valeur. 
+**[SECTEN/Grandes_Filières]:**  Identifiant du ou des secteurs d'activités séparés par une virgule. Tous secteurs confondus si aucune valeur. 
 
 Pour les consommations et émissions de polluants et GES
 
@@ -60,9 +60,9 @@ Pour les productions d'énergie: Grandes filières de production d'énergie
 * 3 - Thermique fossile
 * 4 - Cogénération 
 
-**[Catégories d'énergie]:** Identifiant de la ou des catégories d'énergie séparés par une virgule. Toutes catégories confondues si aucune valeur.
+**[Catégories_energétiques/Détail_Filières]:** 
 
-Pour les consommations et émissions de polluants et GES
+Pour les consommations et émissions de polluants et GES: Identifiant de la ou des catégories d'énergie séparés par une virgule. Toutes catégories confondues si aucune valeur.
 
 * 0 - Aucune énergie
 * 1 - Gaz Naturel
@@ -74,7 +74,7 @@ Pour les consommations et émissions de polluants et GES
 * 7 - Autres non renouvelables
 * 8 - Électricité (émissions indirectes)
 
-Pour les productions d'énergie: Détail des filières de production d'énergie
+Pour les productions d'énergie: Détail des filières de production d'énergie séparées par une virgule. Toutes confondues si aucune valeur.
 
 * 1 - Biogaz
 * 2 - Biomasse
