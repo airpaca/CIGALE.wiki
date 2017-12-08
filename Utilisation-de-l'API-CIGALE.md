@@ -62,7 +62,7 @@ Pour les consommations et émissions de polluants et GES: Identifiant du ou des 
 * '2' - Industrie manufacturière, traitement des déchets, construction
 * '3' - Résidentiel
 * '4' - Tertiaire, commercial et institutionnel
-* '5' - Agriculture, sylviculture et aquaculture hors UTCF"
+* '5' - Agriculture, sylviculture et aquaculture hors UTCF
 * '6' - Transport routier
 * '7' - Modes de transports autres que routier
 * '8' - Emetteurs non inclus
