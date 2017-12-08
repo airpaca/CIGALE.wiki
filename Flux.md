@@ -13,7 +13,7 @@ http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVIC
  
 Remplacer "[variable]" par un des paramètres suivants: conso, prod, so2, nox, pm10, pm2.5, covnm, nh3, co, co2, ch4.co2e, n2o.co2e, prg100.3ges
 
-http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAME=epci_wfs&outputformat=geojson&nom_abrege_polluant=[variable]
+http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAME=epci_wfs&nom_abrege_polluant=[variable]
 
 ## API d'extraction des données communales au format JSON
 
