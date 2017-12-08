@@ -1,19 +1,29 @@
 # Utilisation des flux de données CIGALE
 
 ## Flux cartographiques WFS
-GetCapabilities: 
+
+**GetCapabilities:** 
 
 http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0
 
-### Récupération des objets géographiques des EPCI
+**Récupération des objets géographiques des EPCI**
 
 http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAME=epci
 
-#### Récupération du flux WFS des données 2015 à l'EPCI
+**Récupération du flux WFS des données 2015 à l'EPCI**
  
-Remplacer "[variable]" par un des paramètres suivants: conso, prod, so2, nox, pm10, pm2.5, covnm, nh3, co, co2, ch4.co2e, n2o.co2e, prg100.3ges
+Remplacer "[polluant]" par un des paramètres suivants: conso, prod, so2, nox, pm10, pm2.5, covnm, nh3, co, co2, ch4.co2e, n2o.co2e, prg100.3ges
 
-http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAME=epci_wfs&nom_abrege_polluant=[variable]
+http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAME=epci_wfs&nom_abrege_polluant=[polluant]
+
+**Récupération du flux WFS des données 2015 communales pour un EPCI**
+ 
+Remplacer "[polluant]" par un des paramètres suivants: conso, prod, so2, nox, pm10, pm2.5, covnm, nh3, co, co2, ch4.co2e, n2o.co2e, prg100.3ges
+
+Remplacer "[epci]" par l'identifiant EPCI du SIREN. Ex: 200054807
+
+5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAME=comm_wfs&nom_abrege_polluant=[polluant]&siren_epci=[epci]
+
 
 Pour obtenir le flux en geojson ajouter "&outputformat=geojson" à l'url.
 
