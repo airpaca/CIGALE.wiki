@@ -40,18 +40,18 @@ Pour obtenir le flux en GeoJSON ajouter "&outputformat=geojson" à l'url.
 **[Code_Insee_Commune]:** Code INSEE de la commune (ex: 04049).
 
 **[id_Variable]:** Identifiant d'une ou plusieurs variables à extraire, séparées par une virgule. 
-* conso: 131, 
-* prod: 999, 
-* so2: 48, 
-* nox: 38, 
-* pm10: 65, 
-* pm2.5: 108, 
-* covnm: 16, 
-* nh3: 36, 
-* co: 11, 
-* co2: 15, 
-* ch4.co2e: 123, 
-* n2o.co2e: 124, 
+* conso: 131
+* prod: 999 
+* so2: 48 
+* nox: 38 
+* pm10: 65 
+* pm2.5: 108 
+* covnm: 16 
+* nh3: 36 
+* co: 11 
+* co2: 15 
+* ch4.co2e: 123
+* n2o.co2e: 124
 * prg100.3ges: 128
 
 **[SECTEN/Grandes_Filières]:**  
