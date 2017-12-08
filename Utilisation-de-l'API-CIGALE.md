@@ -2,7 +2,7 @@ Cette page décrit différentes méthodes pour accéder aux données attributair
 
 Ces méthodes étant en cours de développement, aucune continuité de service n'est assurée et les URL présentées sont susceptibles d'évoluer. 
 
-Pour obtenir l'URL du serveur ([serveur]), s'adresser à l'association Air PACA (contact@airpaca.org).
+Pour obtenir l'URL du serveur ([serveur]), s'adresser à l'association Air PACA (contact.air@airpaca.org).
 
 Pour utiliser l'API, il est nécessaire de remplacer les symboles "[***]" par la ou les bonnes variables, séparées par une virgule le cas échéant. 
 
