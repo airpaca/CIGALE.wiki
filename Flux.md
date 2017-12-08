@@ -12,7 +12,7 @@ Remplacer "[variable]" par un des paramètres suivants: conso, prod, so2, nox, p
 
 http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAME=epci_wfs&outputformat=geojson&nom_abrege_polluant=[variable]
 
-## API d'extraction des données au format JSON
+## API d'extraction des données communales au format JSON
 
 **[années]:** Une ou plusieurs années séparées par une virgule. Les années disponibles sont 2007, 2010, 2012, 2013, 2014, 2015.
 
@@ -43,7 +43,18 @@ http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVIC
 * 7 - Modes de transports autres que routier
 * 8 - Emetteurs non inclus
 
-http://5.39.86.180/cigale/scripts/tableau.php?query_ans=[années]&query_entite=[cinsee commune]&query_sect=[Secteurs d'activités]&query_ener=&query_var=[id variable]&query_detail_comm=false
+**[Catégories d'énergie]:** Identifiant de la ou des catégories d'énergie séparés par une virgule. Toutes catégories confondues si aucune valeur.
+* 0 - Aucune énergie
+* 1 - Gaz Naturel
+* 2 - Produits pétroliers
+* 3 - Combustibles Minéraux Solides (CMS)
+* 4 - Bois-énergie (EnR)
+* 5 - Autres énergies renouvelables (EnR)
+* 6 - Chaleur et froid issus de réseau (émissions indirectes)
+* 7 - Autres non renouvelables
+* 8 - Electricité (émissions indirectes)
+
+http://5.39.86.180/cigale/scripts/tableau.php?query_ans=[années]&query_entite=[cinsee commune]&query_sect=[Secteurs d'activités]&query_ener=[Catégories d'énergie]&query_var=[id variable]&query_detail_comm=false
 
 Exemple d'extraction:
 http://5.39.86.180/cigale/scripts/tableau.php?query_ans=2012, 2015&query_entite=4049&query_sect=&query_ener=&query_var=38&query_detail_comm=false
