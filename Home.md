@@ -1,3 +1,3 @@
 [Installation](https://github.com/airpaca/CIGALE/wiki/Installation)
 
-[Flux](https://github.com/airpaca/CIGALE/wiki/Flux)
+[Utilisation de l'API CIGALE](https://github.com/airpaca/CIGALE/wiki/Utilisation de l'API CIGALE)
