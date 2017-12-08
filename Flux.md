@@ -1,14 +1,13 @@
 # Utilisation des flux de données CIGALE
 
-## Flux cartographiques
-
-URL du serveur cartographique: 
-
-http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map
-
-WFS GetCapabilities: 
+## Flux cartographiques WFS
+GetCapabilities: 
 
 http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0
+
+### Récupération des objets géographiques des EPCI
+
+http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAME=epci
 
 #### Récupération du flux WFS des données 2015 à l'EPCI
  
