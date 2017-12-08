@@ -25,7 +25,7 @@ http://[serveur]/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=
 
 #### Récupération du flux WFS des données 2015 communales pour un EPCI
  
-**[epci]:** Identifiant EPCI du SIREN. Ex: 200054807
+**[epci]:** Code SIREN attribué par l'INSEE à l'EPCI. Ex: 200054807
 
 `http://[serveur]/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAME=comm_wfs&nom_abrege_polluant=[polluant]&siren_epci=[epci]`
 
