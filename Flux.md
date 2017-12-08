@@ -43,16 +43,16 @@ http://5.39.86.180/cigale/scripts/tableau.php?query_ans=[Années]&query_entite=[
 
 **[SECTEN/Grandes_Filières]:**  
 
-Pour les consommations et émissions de polluants et GES: Identifiant du ou des secteurs d'activités séparés par une virgule. Tous secteurs confondus si aucune valeur. 
+Pour les consommations et émissions de polluants et GES: Identifiant du ou des secteurs d'activités séparés par une virgule. Tous secteurs confondus si aucune valeur. Attention, format texte, bien laisser les "'".
 
-* 1 - Extraction, transformation et distribution d'énergie
-* 2 - Industrie manufacturière, traitement des déchets, construction
-* 3 - Résidentiel
-* 4 - Tertiaire, commercial et institutionnel
-* 5 - Agriculture, sylviculture et aquaculture hors UTCF"
-* 6 - Transport routier
-* 7 - Modes de transports autres que routier
-* 8 - Emetteurs non inclus
+* '1' - Extraction, transformation et distribution d'énergie
+* '2' - Industrie manufacturière, traitement des déchets, construction
+* '3' - Résidentiel
+* '4' - Tertiaire, commercial et institutionnel
+* '5' - Agriculture, sylviculture et aquaculture hors UTCF"
+* '6' - Transport routier
+* '7' - Modes de transports autres que routier
+* '8' - Emetteurs non inclus
 
 Pour les productions d'énergie: Grandes filières de production d'énergie séparées par une virgule. Toutes confondues si aucune valeur.
  
@@ -94,7 +94,7 @@ Pour les productions d'énergie: Détail des filières de production d'énergie 
 
 
 
-Exemple d'extraction:
-http://5.39.86.180/cigale/scripts/tableau.php?query_ans=2012, 2015&query_entite=4049&query_sect=&query_ener=&query_var=38&query_detail_comm=false
+Exemple d'extraction des consommations d'énergie du secteur résidentiel pour une commune et deux années:
+http://5.39.86.180/cigale/scripts/tableau.php?query_ans=2012, 2015&query_entite=4049&query_sect='3'&query_ener=&query_var=38&query_detail_comm=false
 
 FAIRE EXPLICATION OUTPUT
