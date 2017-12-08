@@ -4,23 +4,23 @@ Dans les URL présentées, il est nécessaire de remplacer les symboles "[***]" 
 
 Pour obtenir l'URL du serveur ([serveur]), s'adresser à l'association Air PACA (contact@airpaca.org).
 
-## Flux cartographiques WFS
+# Flux cartographiques WFS
 
-**GetCapabilities:** 
+#### GetCapabilities:
 
 http://[serveur]/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0
 
-**Récupération des objets géographiques des EPCI**
+#### Récupération des objets géographiques des EPCI
 
 http://[serveur]/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAME=epci
 
-**Récupération du flux WFS des données 2015 à l'EPCI**
+#### Récupération du flux WFS des données 2015 à l'EPCI
  
 **[polluant]:** conso, prod, so2, nox, pm10, pm2.5, covnm, nh3, co, co2, ch4.co2e, n2o.co2e, prg100.3ges
 
 http://[serveur]/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAME=epci_wfs&nom_abrege_polluant=[polluant]
 
-**Récupération du flux WFS des données 2015 communales pour un EPCI**
+#### Récupération du flux WFS des données 2015 communales pour un EPCI
  
 **[epci]:** Identifiant EPCI du SIREN. Ex: 200054807
 
@@ -28,7 +28,7 @@ http://[serveur]/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=
 
 Pour obtenir le flux en GeoJSON ajouter "&outputformat=geojson" à l'url.
 
-## API d'extraction des données communales au format JSON
+# API d'extraction des données communales au format JSON
 
 http://[serveur]/cigale/scripts/tableau.php?query_ans=[Années]&query_entite=[Code_Insee_Commune]&query_sect=[SECTEN/Grandes_Filières]&query_ener=[Catégories_energétiques/Détail_Filières]&query_var=[id_Variable]&query_detail_comm=false
 
