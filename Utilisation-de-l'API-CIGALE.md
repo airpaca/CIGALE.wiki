@@ -1,35 +1,36 @@
+Cette page décrit différentes méthodes pour accéder aux données attributaires et géographiques proposées dans CIGALE. 
+
+Dans les URL présentées, il est nécessaire de remplacer les symboles "[***]" par la ou les bonnes variables, séparées par une virgule le cas échéant. 
+
+Pour obtenir l'URL du serveur ([serveur]), s'adresser à l'association Air PACA (contact@airpaca.org).
+
 ## Flux cartographiques WFS
 
 **GetCapabilities:** 
 
-http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0
+http://[serveur]/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0
 
 **Récupération des objets géographiques des EPCI**
 
-http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAME=epci
+http://[serveur]/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAME=epci
 
 **Récupération du flux WFS des données 2015 à l'EPCI**
  
-Remplacer "[polluant]" par un des paramètres suivants: conso, prod, so2, nox, pm10, pm2.5, covnm, nh3, co, co2, ch4.co2e, n2o.co2e, prg100.3ges
+**[polluant]:** conso, prod, so2, nox, pm10, pm2.5, covnm, nh3, co, co2, ch4.co2e, n2o.co2e, prg100.3ges
 
-http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAME=epci_wfs&nom_abrege_polluant=[polluant]
+http://[serveur]/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAME=epci_wfs&nom_abrege_polluant=[polluant]
 
 **Récupération du flux WFS des données 2015 communales pour un EPCI**
  
-Remplacer "[polluant]" par un des paramètres suivants: conso, prod, so2, nox, pm10, pm2.5, covnm, nh3, co, co2, ch4.co2e, n2o.co2e, prg100.3ges
+**[epci]:** Identifiant EPCI du SIREN. Ex: 200054807
 
-Remplacer "[epci]" par l'identifiant EPCI du SIREN. Ex: 200054807
+http://[serveur]/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAME=comm_wfs&nom_abrege_polluant=[polluant]&siren_epci=[epci]
 
-5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAME=comm_wfs&nom_abrege_polluant=[polluant]&siren_epci=[epci]
-
-
-Pour obtenir le flux en geojson ajouter "&outputformat=geojson" à l'url.
+Pour obtenir le flux en GeoJSON ajouter "&outputformat=geojson" à l'url.
 
 ## API d'extraction des données communales au format JSON
 
-Utiliser l'URL suivante avec les paramètres nécessaires:
-
-http://5.39.86.180/cigale/scripts/tableau.php?query_ans=[Années]&query_entite=[Code_Insee_Commune]&query_sect=[SECTEN/Grandes_Filières]&query_ener=[Catégories_energétiques/Détail_Filières]&query_var=[id_Variable]&query_detail_comm=false
+http://[serveur]/cigale/scripts/tableau.php?query_ans=[Années]&query_entite=[Code_Insee_Commune]&query_sect=[SECTEN/Grandes_Filières]&query_ener=[Catégories_energétiques/Détail_Filières]&query_var=[id_Variable]&query_detail_comm=false
 
 **[Années]:** Une ou plusieurs années séparées par une virgule. Les années disponibles sont 2007, 2010, 2012, 2013, 2014, 2015.
 
@@ -103,8 +104,8 @@ Pour les productions d'énergie: Détail des filières de production d'énergie 
 
 Exemple d'extraction des consommations d'énergie du secteur résidentiel pour une commune et deux années:
 
-http://5.39.86.180/cigale/scripts/tableau.php?query_ans=2012,2015&query_entite=4049&query_sect='3'&query_ener=&query_var=38&query_detail_comm=false
+http://[serveur]/cigale/scripts/tableau.php?query_ans=2012,2015&query_entite=4049&query_sect='3'&query_ener=&query_var=38&query_detail_comm=false
 
 Exemple d'extraction des productions d'énergie par grande filière pour une commune et deux années:
 
-http://5.39.86.180/cigale/scripts/tableau.php?query_ans=2012,2015&query_entite=4049&query_sect=1,2,3,4&query_ener=&query_var=999&query_detail_comm=false
+http://[serveur]/cigale/scripts/tableau.php?query_ans=2012,2015&query_entite=4049&query_sect=1,2,3,4&query_ener=&query_var=999&query_detail_comm=false
