@@ -41,9 +41,9 @@ http://5.39.86.180/cigale/scripts/tableau.php?query_ans=[Années]&query_entite=[
 * n2o.co2e: 124, 
 * prg100.3ges: 128
 
-**[SECTEN/Grandes_Filières]:**  Identifiant du ou des secteurs d'activités séparés par une virgule. Tous secteurs confondus si aucune valeur. 
+**[SECTEN/Grandes_Filières]:**  
 
-Pour les consommations et émissions de polluants et GES
+Pour les consommations et émissions de polluants et GES: Identifiant du ou des secteurs d'activités séparés par une virgule. Tous secteurs confondus si aucune valeur. 
 
 * 1 - Extraction, transformation et distribution d'énergie
 * 2 - Industrie manufacturière, traitement des déchets, construction
@@ -54,7 +54,8 @@ Pour les consommations et émissions de polluants et GES
 * 7 - Modes de transports autres que routier
 * 8 - Emetteurs non inclus
 
-Pour les productions d'énergie: Grandes filières de production d'énergie
+Pour les productions d'énergie: Grandes filières de production d'énergie séparées par une virgule. Toutes confondues si aucune valeur.
+ 
 * 1 - ENR
 * 2 - Incinération
 * 3 - Thermique fossile
