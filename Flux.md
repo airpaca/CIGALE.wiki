@@ -2,9 +2,13 @@
 
 ## Flux cartographiques
 
-URL du serveur cartographique: http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map
+URL du serveur cartographique: 
 
-WFS GetCapabilities: http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0
+http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map
+
+WFS GetCapabilities: 
+
+http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0
 
 #### Récupération du flux WFS des données 2015 à l'EPCI
  
@@ -33,7 +37,10 @@ http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVIC
 * n2o.co2e: 124, 
 * prg100.3ges: 128
 
-**[Secteurs d'activités]:** Identifiant du ou des secteurs d'activités séparés par une virgule. Tous secteurs confondus si aucune valeur. 
+**[Secteurs d'activités]:**  Identifiant du ou des secteurs d'activités séparés par une virgule. Tous secteurs confondus si aucune valeur. 
+
+Pour les consommations et émissions de polluants et GES
+
 * 1 - Extraction, transformation et distribution d'énergie
 * 2 - Industrie manufacturière, traitement des déchets, construction
 * 3 - Résidentiel
@@ -43,7 +50,16 @@ http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVIC
 * 7 - Modes de transports autres que routier
 * 8 - Emetteurs non inclus
 
+Pour les productions d'énergie: Grandes filières de production d'énergie
+* 1 - ENR
+* 2 - Incinération
+* 3 - Thermique fossile
+* 4 - Cogénération 
+
 **[Catégories d'énergie]:** Identifiant de la ou des catégories d'énergie séparés par une virgule. Toutes catégories confondues si aucune valeur.
+
+Pour les consommations et émissions de polluants et GES
+
 * 0 - Aucune énergie
 * 1 - Gaz Naturel
 * 2 - Produits pétroliers
@@ -52,7 +68,24 @@ http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVIC
 * 5 - Autres énergies renouvelables (EnR)
 * 6 - Chaleur et froid issus de réseau (émissions indirectes)
 * 7 - Autres non renouvelables
-* 8 - Electricité (émissions indirectes)
+* 8 - Électricité (émissions indirectes)
+
+Pour les productions d'énergie:
+
+* 1 - Biogaz
+* 2 - Biomasse
+* 3 - Centrales thermiques
+* 4 - Cogénération
+* 5 - Eolien
+* 6 - Grande hydraulique
+* 7 - Incinération des déchets industriels
+* 8 - Incinération des ordures ménagères
+* 9 - Petite hydraulique
+* 10 - Pompes à chaleur
+* 11 - Réseaux de chaleur
+* 12 - Solaire photovoltaïque
+* 13 - Solaire thermique
+* 14 - Thermique fossile autre
 
 http://5.39.86.180/cigale/scripts/tableau.php?query_ans=[années]&query_entite=[cinsee commune]&query_sect=[Secteurs d'activités]&query_ener=[Catégories d'énergie]&query_var=[id variable]&query_detail_comm=false
 
