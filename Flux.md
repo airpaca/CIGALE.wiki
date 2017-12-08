@@ -14,7 +14,26 @@ http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVIC
 
 ## API d'extraction des données
 
-Récupération des émissions communales
-http://5.39.86.180/cigale/scripts/tableau.php?query_ans=[année]&query_entite=[code insee commune]&query_entite_nom=[nom_commune]&query_sect=&query_ener=&query_var=[id variable]&query_detail_comm=false
+Extraction des données au format JSON
 
+[année] disponibles: 2007, 2010, 2012, 2013, 2014, 2015
+[cinsee commune]: Code INSEE de la commune (ex: 04049)
+[id variable]: Nom de la variable à extraire
+conso: 131
+    prod: 999
+    so2: 48
+    nox: 38
+    pm10: 65
+    pm2.5: 108
+    covnm: 16
+    nh3: 36
+    co: 11
+    co2: 15
+    ch4.co2e: 123
+    n2o.co2e: 124
+    prg100.3ges: 128
+
+http://5.39.86.180/cigale/scripts/tableau.php?query_ans=[année]&query_entite=[cinsee commune]&query_sect=&query_ener=&query_var=[id variable]&query_detail_comm=false
+
+http://5.39.86.180/cigale/scripts/tableau.php?query_ans=2012&query_entite=4049&query_sect=&query_ener=&query_var=38&query_detail_comm=false
 
