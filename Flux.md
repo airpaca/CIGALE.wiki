@@ -15,6 +15,8 @@ Remplacer "[variable]" par un des paramètres suivants: conso, prod, so2, nox, p
 
 http://5.39.86.180/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAME=epci_wfs&nom_abrege_polluant=[variable]
 
+Pour obtenir le flux en geojson ajouter "&outputformat=geojson" à l'url.
+
 ## API d'extraction des données communales au format JSON
 
 Utiliser l'URL suivante avec les paramètres nécessaires:
