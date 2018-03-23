@@ -22,7 +22,7 @@
 
 ## Données d'émissions, consommations, productions
 * __total.bilan_comm_v4_secten1__ Table non découpée des émissions et consommations par commune, catégorie d'énergie,  SECTEN 1, ... Cette table n'est pas directement utilisée dans l'application.
-* __ total.bilan_comm_v4_secten1_[X] __ Identique à total.bilan_comm_v4_secten1 mais pour une seule variable par table dans le but d'accélérer les temps de chargement de l'application.
+* __total.bilan_comm_v4_secten1_XXX__ Identique à total.bilan_comm_v4_secten1 mais pour une seule variable par table dans le but d'accélérer les temps de chargement de l'application.
 * __total.bilan_comm_v4_prod__ Données de production d'énergie par commune, filière, ...
 
 
