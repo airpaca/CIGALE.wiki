@@ -69,3 +69,7 @@ Semble rapide et intéressant
 Ajouter également l'utilisation de l'API dans la méthodo.
 
 Attention si utilisation de l'API deviens publique et plus sur demande alors il faudra un système de jetons (JWT?)
+
+## Connexion
+
+Pas adm
