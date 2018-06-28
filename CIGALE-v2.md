@@ -1,6 +1,6 @@
 # Evolutions CIGALE pour 2018
 
-# Installation sur les serveurs AIR PACA
+## Installation sur les serveurs AIR PACA
 
 Seveur WEB RAS
 
@@ -12,15 +12,15 @@ Intégrer IREP pour sortir ces données du SS.
 
 Vérifier les algo SS et les adapter si besoin.
 
-## Ajouter des échelles d'extraction (PNR, ...)
+## Ajouter des échelles d'extraction (PNR, ...) [ORECA]
 
 Ok mais force à changer les algos SS.
 
-## Pouvoir se comparer à un aute EPCI
+## Pouvoir se comparer à un aute EPCI [ORECA]
 
 Profiter des devs Flexgrid? Comment le faire rentrer dans CIGALE sachant que la bdd utilisée est totalement différente?
 
-## DR: Séparer le maritime de la branche autres transports
+## Séparer le maritime de la branche autres transports [DR]
 
 Info importante
 
@@ -32,11 +32,11 @@ ou
 
 Avoir la possibilité d'extraire cette donnée en complément de l'interface actuelle
 
-## SM: Avoir les déchets séparés pour les PPA
+## Avoir les déchets séparés pour les PPA [SM]
 
 Quelles sont les autres modifications qui auraient aidées à la réalisation des bilans PPA
 
-## RS: Avoir une interface 100% responsive
+## Avoir une interface 100% responsive
 
 Il reste à traiter la partie graphiques.
 
@@ -44,7 +44,7 @@ Tout passer en Bootstrap
 
 Éventuel changement de librairie?
 
-## LM: Avoir accès en interne aux données non secrétisées et % de secrétisation
+## Avoir accès en interne aux données non secrétisées et % de secrétisation [LM]
 
 Avoir une connexion admin
 
