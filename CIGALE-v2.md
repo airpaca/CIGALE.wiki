@@ -23,3 +23,11 @@ Il reste à traiter la partie graphiques.
 Tout passer en Bootstrap
 
 Éventuel changement de librairie?
+
+## LM: Avoir accès en interne aux données non secrétisées et % de secrétisation
+
+Avoir une connexion admin
+
+Si admin choix supplémentaire dans l'export (secrétisé ou non)
+
+Si secrétisé, ajouter le % par rapport au total si admin.
