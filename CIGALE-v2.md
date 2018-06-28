@@ -3,6 +3,23 @@
 ## DR: Séparer le maritime de la branche autres transports
 
 Info importante
-Mais attention aux formats de raportage choisis.
+
+Mais attention aux formats de rapportage choisis et à conserver une cohérence.
+
+Changer formats de rapportage 
+
+ou
+
+Avoir la possibilité d'extraire cette donnée en complément de l'interface actuelle
 
 ## SM: Avoir les déchets séparés pour les PPA
+
+Quelles sont les autres modifications qui auraient aidées à la réalisation des bilans PPA
+
+## RS: Avoir une interface 100% responsive
+
+Il reste à traiter la partie graphiques.
+
+Tout passer en Bootstrap
+
+Éventuel changement de librairie?
