@@ -31,3 +31,9 @@ Avoir une connexion admin
 Si admin choix supplémentaire dans l'export (secrétisé ou non)
 
 Si secrétisé, ajouter le % par rapport au total si admin.
+
+## Etre aux normes RGPD!
+
+On ne récupère pas de données utilisateurs pour l'instant.
+
+Par contre, si connexion admin (ou collectivités par ex) il y aura data utilisateur + cookies (infos sessions)
