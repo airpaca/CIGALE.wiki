@@ -1,5 +1,11 @@
 # Evolutions CIGALE pour 2018
 
+# Installation sur les serveurs AIR PACA
+
+Seveur WEB RAS
+
+Serveur Carto - On passe de Mapserver à Geoserver, possiblement long en debug!
+
 ## Intégrer IREP et vérifier requêtes SS
 
 Intégrer IREP pour sortir ces données du SS.
