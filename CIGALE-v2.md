@@ -1,5 +1,19 @@
 # Evolutions CIGALE pour 2018
 
+## Intégrer IREP et vérifier requêtes SS
+
+Intégrer IREP pour sortir ces données du SS.
+
+Vérifier les algo SS et les adapter si besoin.
+
+## Ajouter des échelles d'extraction (PNR, ...)
+
+Ok mais force à changer les algos SS.
+
+## Pouvoir se comparer à un aute EPCI
+
+Profiter des devs Flexgrid? Comment le faire rentrer dans CIGALE sachant que la bdd utilisée est totalement différente?
+
 ## DR: Séparer le maritime de la branche autres transports
 
 Info importante
@@ -37,3 +51,7 @@ Si secrétisé, ajouter le % par rapport au total si admin.
 On ne récupère pas de données utilisateurs pour l'instant.
 
 Par contre, si connexion admin (ou collectivités par ex) il y aura data utilisateur + cookies (infos sessions)
+
+## Extraction plus fine sur demande pour les référents
+
+Peut-être long si pas dispo dans la table d'entrée!
