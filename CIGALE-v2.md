@@ -55,3 +55,11 @@ Par contre, si connexion admin (ou collectivités par ex) il y aura data utilisa
 ## Extraction plus fine sur demande pour les référents
 
 Peut-être long si pas dispo dans la table d'entrée!
+
+## Ajouter un bouton pour exporter les flux dans un SIG
+
+Semble rapide et intéressant
+
+Ajouter également l'utilisation de l'API dans la méthodo.
+
+Attention si utilisation de l'API deviens publique et plus sur demande alors il faudra un système de jetons (JWT?)
