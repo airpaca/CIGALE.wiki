@@ -22,6 +22,7 @@ Il est nécessaire de créer un fichier de configuration "config.js" à la racin
 // All paths must contain the trailing "/".
 // All params names must start with cfg_*
 
+// Mapserver mapfile host config
 cfg_host = "http://[myhost]/"; // Host server used
 cfg_root = "/[path to dir]/[containing]/[the app folder]/"; // Application root dir on host
 ```
@@ -33,6 +34,7 @@ $pg_host = "[...]";
 $pg_bdd = "[...]";
 $pg_lgn = "[...]"; 
 $pg_pwd = "[...]";
+$v_inv = "[...]";
 ?>
 ```
 
