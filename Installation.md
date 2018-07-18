@@ -2,7 +2,7 @@
 
 - serveur web (apache ou nginx)
 - php (5 ou 7)
-- serveur cartographique MapServer.
+- serveur cartographique (Geoserver).
 - FastCGI
 
 # Prérequis base de données 
@@ -23,25 +23,29 @@ Il est nécessaire de créer un fichier de configuration "config.js" à la racin
 // All params names must start with cfg_*
 
 // Geoserver Host
-cfg_host = "http://[myhost]/geoserver" // Geoserver host without trailing /
+cfg_host = "http://[myhost]/geoserver"; // Geoserver host without trailing /
+
+// Inventaire
+cfg_vinv = "[...]"; // Version d'inventaire
+cfg_anmax = "[...]"; // Année max de l'inventaire émissions et consommations
+cfg_anmax_prod = "[...]"; // Année max de l'inventaire productions
+cfg_ans_film = [[...], [...], ...]; // Année du film de l'inventaire sans les années non calculées
 ```
 
 Toujours à la racine du dossier, créer un fichier "config.php" et y insérer le code suivant en remplaçant les valeurs entre crochets:
 ```javascript
 <?php
-$pg_host = "[...]";
-$pg_bdd = "[...]";
-$pg_lgn = "[...]"; 
-$pg_pwd = "[...]";
-$v_inv = "[...]";
+$pg_host = "[...]"; // host bdd pgsql
+$pg_bdd = "[...]"; // database bdd pgsql
+$pg_lgn = "[...]"; // login bdd pgsql 
+$pg_pwd = "[...]"; // pwd bdd pgsql
+$v_inv = "[...]"; // Version d'inventaire
 ?>
 ```
 
-# Configuration des paramètres de connexion pour le mapfile de MapServer
-Créer un fichier serv.conn à la racine du dossier et y insérer la ligne suivante en modifiant les paramètre entre crochets.
-```bash
-"user=[...] dbname=[...] host=[...] password=[...]"
-```
+# Publication des couches sous Geoserver
+
+Le script ? permet de publier les tables nécessaires depuis la bdd PostgreSQL vers Geoserver avec les bons noms de workspace, datastore et couches. Ces noms sont ensuite utilisés en dur dans le code de l'appli.
 
 # Configuration du serveur web
 
@@ -52,11 +56,12 @@ Exemple avec le fichier conf de nginx:
         [...]
         # -- CIGALE
         location /cigale {
-            alias  /home/airpaca/web/CIGALE;
+            alias  /path/to/app/CIGALE;
             index  index.php;
 
-            auth_basic "Login";
-            auth_basic_user_file /opt/nginx/.htpasswd;  
+            # Si login nécessaire
+            # auth_basic "Login";
+            # auth_basic_user_file /opt/nginx/.htpasswd;  
             
             location ~ \.php$ {             
                 fastcgi_pass   127.0.0.1:9000;
