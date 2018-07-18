@@ -28,6 +28,8 @@ http://geoservices.atmosud.org/geoserver/cigale/ows?service=wfs&version=2.0.0&re
 
 # API d'extraction des données communales au format JSON
 
+Pour récupérer les données détaillées présentées dans la partie extraction, faire une demande d'accès au serveur à contact@atmosud.org puis utiliser les requêtes ci-dessous
+
 `http://[serveur]/cigale/scripts/tableau.php?query_ans=[Années]&query_entite=[Code_Insee_Commune]&query_sect=[SECTEN/Grandes_Filières]&query_ener=[Catégories_energétiques/Détail_Filières]&query_var=[id_Variable]&query_detail_comm=false`
 
 **[Années]:** Une ou plusieurs années séparées par une virgule. Les années disponibles sont 2007, 2010, 2012, 2013, 2014, 2015.
