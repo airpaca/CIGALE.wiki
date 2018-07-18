@@ -2,9 +2,12 @@
 
 ## Installation sur les serveurs AIR PACA
 
-Seveur WEB RAS
+[x] Configuration du serveur web
+[x] Changements multiples pour passage sur Geoserver. Script de publication des tables. 
 
-Serveur Carto - On passe de Mapserver à Geoserver, possiblement long en debug!
+## Changements de logo
+
+[x] Effectué de partout
 
 ## Intégrer IREP et vérifier requêtes SS
 
@@ -44,7 +47,7 @@ Tout passer en Bootstrap
 
 Éventuel changement de librairie?
 
-## Avoir accès en interne aux données non secrétisées et % de secrétisation [LM]
+## Avoir accès en interne aux données non secrétisées et % de secrétisation [LM, XV]
 
 Avoir une connexion admin
 
