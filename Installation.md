@@ -17,7 +17,10 @@ Cloner ou télécharger le répertoire CIGALE sur le serveur.
 
 # Création des fichiers de configuration
 
-Il est nécessaire de créer un fichier de configuration "config.js" à la racine du dossier et d'y insérer le code suivant en remplaçant les valeurs entre crochets:
+Pour faire fonctionner l'application, il est nécessaire de créer les fichiers de configuration suivants à la racine du dossier CIGALE et de les configurer en remplaçant les valeurs entre crochets:
+
+config.js
+
 ```javascript
 // Configuration file for sensitive params only.
 // All paths must contain the trailing "/".
@@ -33,7 +36,8 @@ cfg_anmax_prod = "[...]"; // Année max de l'inventaire productions
 cfg_ans_film = [[...], [...], ...]; // Année du film de l'inventaire sans les années non calculées
 ```
 
-Toujours à la racine du dossier, créer un fichier "config.php" et y insérer le code suivant en remplaçant les valeurs entre crochets:
+config.php
+
 ```javascript
 <?php
 $pg_host = "[...]"; // host bdd pgsql
@@ -44,9 +48,27 @@ $v_inv = "[...]"; // Version d'inventaire
 ?>
 ```
 
+config.sh
+
+```bash
+#!/bin/bash
+
+# Geoserver access config
+gs_url="http://[...]/geoserver" # Geoserver Host url
+gs_usr="[...]" # Geoserver user
+gs_pwd="[...]" # Geoserver Password
+
+# Database access config
+ds_host="[...]" # Database host ip
+ds_port="[...]" # Database host port
+ds_database="[...]" # Database name
+ds_usr="[...]" # Database user
+ds_pwd="[...]" # Database pwd
+```
+
 # Publication des couches sous Geoserver
 
-Le script ? permet de publier les tables nécessaires depuis la bdd PostgreSQL vers Geoserver avec les bons noms de workspace, datastore et couches. Ces noms sont ensuite utilisés en dur dans le code de l'appli.
+Le script [geoserver/pub_cigale2geoserver.sh](https://github.com/airpaca/CIGALE/blob/master/geoserver/pub_cigale2geoserver.sh) permet de publier les tables nécessaires depuis la bdd PostgreSQL vers Geoserver avec les bons noms de workspace, datastore et couches. Ces noms sont ensuite utilisés en dur dans le code de l'appli.
 
 # Configuration du serveur web
 
