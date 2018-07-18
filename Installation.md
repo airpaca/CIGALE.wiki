@@ -1,8 +1,9 @@
 # Prérequis serveur
 
-- serveur web (apache ou nginx)
+- Serveur web (apache ou nginx)
 - php (5 ou 7)
-- serveur cartographique (Geoserver).
+- Serveur cartographique (Geoserver)
+- Serveur PostgreSQL avec PostGIS
 - FastCGI
 
 # Prérequis base de données 
