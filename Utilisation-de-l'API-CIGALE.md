@@ -6,7 +6,7 @@ Pour utiliser l'API, il est nécessaire de remplacer les symboles "[***]" par la
 
 # Flux cartographiques WFS
 
-Les requêtes ci-dessous décrivent comment récupérer des flux geojson des couches géographiques présentées dans l'application. Il est également possible de les récupérer directement dans un logiciel SIG desktop en WFS à partir de l'url du serveur.
+Les requêtes ci-dessous décrivent comment récupérer les flux WFS format geojson des couches géographiques présentées dans l'application. Il est également possible de les récupérer directement dans un logiciel SIG desktop en WFS à partir de l'url du serveur `http://geoservices.atmosud.org/geoserver/cigale/ows`.
 
 #### GetCapabilities:
 
