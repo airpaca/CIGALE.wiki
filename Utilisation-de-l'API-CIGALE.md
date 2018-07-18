@@ -24,7 +24,7 @@ http://geoservices.atmosud.org/geoserver/cigale/ows?service=wfs&version=2.0.0&re
  
 **[epci]:** Code SIREN attribué par l'INSEE à l'EPCI. Ex: 200054807
 
-`http://geoservices.atmosud.org/geoserver/cigale/ows?service=wfs&version=2.0.0&REQUEST=GetFeature&TYPENAME=cigale:comm_poll&CQL_FILTER=nom_abrege_polluant='[polluant]'+AND+siren_epci='[epci]'`
+`http://geoservices.atmosud.org/geoserver/cigale/ows?service=wfs&version=2.0.0&REQUEST=GetFeature&TYPENAME=cigale:comm_poll&CQL_FILTER=nom_abrege_polluant='[polluant]'+AND+siren_epci='[epci]'&outputformat=application/json`
 
 # API d'extraction des données communales au format JSON
 
