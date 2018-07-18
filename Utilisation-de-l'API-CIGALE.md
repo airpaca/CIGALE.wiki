@@ -12,15 +12,11 @@ Pour utiliser l'API, il est nécessaire de remplacer les symboles "[***]" par la
 http://geoservices.atmosud.org/geoserver/cigale/ows?service=wfs&version=2.0.0&request=GetCapabilities
 `
 
-#### Récupération des objets géographiques des EPCI
+#### Récupération du flux WFS à l'EPCI par polluant pour la dernière année d'inventaire disponible
 
-`http://[serveur]/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAME=epci`
-
-#### Récupération du flux WFS des données 2015 à l'EPCI
- 
 **[polluant]:** conso, prod, so2, nox, pm10, pm2.5, covnm, nh3, co, co2, ch4.co2e, n2o.co2e, prg100.3ges
 
-`http://[serveur]/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAME=epci_wfs&nom_abrege_polluant=[polluant]`
+`http://geoservices.atmosud.org/geoserver/cigale/ows?service=wfs&version=2.0.0&REQUEST=GetFeature&TYPENAME=cigale:epci_poll&outputformat=application/json&CQL_FILTER=nom_abrege_polluant='[polluant]'`
 
 #### Récupération du flux WFS des données 2015 communales pour un EPCI
  
