@@ -6,25 +6,25 @@ Pour utiliser l'API, il est nécessaire de remplacer les symboles "[***]" par la
 
 # Flux cartographiques WFS
 
+Les requêtes ci-dessous décrivent comment récupérer des flux geojson des couches géographiques présentées dans l'application. Il est également possible de les récupérer directement dans un logiciel SIG desktop en WFS à partir de l'url du serveur.
+
 #### GetCapabilities:
 
 `
 http://geoservices.atmosud.org/geoserver/cigale/ows?service=wfs&version=2.0.0&request=GetCapabilities
 `
 
-#### Récupération du flux WFS à l'EPCI par polluant pour la dernière année d'inventaire disponible
+#### Récupération du flux WFS à l'EPCI par polluant pour la dernière année d'inventaire disponible (geojson)
 
 **[polluant]:** conso, prod, so2, nox, pm10, pm2.5, covnm, nh3, co, co2, ch4.co2e, n2o.co2e, prg100.3ges
 
 `http://geoservices.atmosud.org/geoserver/cigale/ows?service=wfs&version=2.0.0&REQUEST=GetFeature&TYPENAME=cigale:epci_poll&outputformat=application/json&CQL_FILTER=nom_abrege_polluant='[polluant]'`
 
-#### Récupération du flux WFS des données 2015 communales pour un EPCI
+#### Récupération du flux WFS de données communales pour un EPCI et un polluant, dernière année d'inventaire  (geojson)
  
 **[epci]:** Code SIREN attribué par l'INSEE à l'EPCI. Ex: 200054807
 
-`http://[serveur]/cgi-bin/mapserv?map=/home/rhum/projets/CIGALE/serv.map&SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAME=comm_wfs&nom_abrege_polluant=[polluant]&siren_epci=[epci]`
-
-Pour obtenir le flux en GeoJSON ajouter "&outputformat=geojson" à l'url.
+`http://geoservices.atmosud.org/geoserver/cigale/ows?service=wfs&version=2.0.0&REQUEST=GetFeature&TYPENAME=cigale:comm_poll&CQL_FILTER=nom_abrege_polluant='[polluant]'+AND+siren_epci='[epci]'`
 
 # API d'extraction des données communales au format JSON
 
